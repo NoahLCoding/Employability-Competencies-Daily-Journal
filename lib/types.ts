@@ -6,7 +6,7 @@ export type Thought = {
 };
 
 export type Competency = {
-  id: string;
+  id: number;
   skill: string;
   description: string;
 };

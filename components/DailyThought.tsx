@@ -49,6 +49,7 @@ export default function DailyThought() {
         setThoughts(updated); // Store the new thought in front of the previous thoughts
         localStorage.setItem("dailyThoughts", JSON.stringify(updated));
         setInput("");
+        setSelected([]);
     }
 
     return (
@@ -90,13 +91,15 @@ export default function DailyThought() {
                             <div key={thought.id} className="bg-white/20 p-3 rounded-lg shadow-sm">
                                 <p className="text-lg">{thought.text}</p>
                                 <p className="text-sm opacity-80 mt-1">{thought.time}</p>
+                                {thought.competencies.length > 0 && (
+                                    <p className="text-sm mt-1">
+                                        <strong>Competencies:</strong>{" "}
+                                        {thought.competencies
+                                            .map((id) => competencies.find((c) => c.id === id)?.skill ?? `#${id}`)
+                                            .join(", ")}
+                                    </p>
+                                )}
                             </div>
-                            {thought.competencies.length>0 && (
-                                <p className="text-sm mt-1">
-                                <strong>Competencies:</strong>{" "}
-                                {thoughts.competencies.map((id) => competencies.find((c) => c.id === id)?.skill ?? '#${id}').join(", ")}
-                                </p>
-                            )}
                         ))
                     )
                 }
